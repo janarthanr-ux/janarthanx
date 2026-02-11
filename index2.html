@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <title>Political Signup - Realistic UI</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index,follow" />
+    <meta name="generator" content="GrapesJS Studio" />
+    <link rel="stylesheet" href="style.css" />
+<style>
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-gradient);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  color: var(--text-dark);
+}
+
+label {
+  display: block;
+  margin: 20px 0 10px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-dark);
+}
+
+:root {
+  --primary-orange: #FF8C00;
+  --light-orange: #FFF4E6;
+  --text-dark: #333;
+  --bg-gradient: linear-gradient(135deg, #ffcc33 0%, #ff6600 100%);
+}
+
+.signup-card {
+  background: #fff;
+  border-radius: 25px;
+  padding: 40px 40px 60px;
+  undefined: undefined;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+.stepper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+  position: relative;
+  gap: 15px;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  font-size: 13px;
+  font-weight: 600;
+  color: #999;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.step.active {
+  color: var(--primary-orange);
+}
+
+.step span {
+  width: 35px;
+  height: 35px;
+  background: #f0f0f0;
+  border: 3px solid #f0f0f0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+  font-weight: bold;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.step.active span {
+  background: var(--primary-orange);
+  color: white;
+  border-color: var(--primary-orange);
+  box-shadow: 0 4px 12px rgba(255, 140, 0, 0.4);
+}
+
+.btn-main {
+  background: var(--primary-orange);
+  color: white;
+  border: none;
+  padding: 18px 50px;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: block;
+  margin: 0 auto 30px;
+  undefined: undefined;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 6px 20px rgba(255, 140, 0, 0.3);
+  white-space: nowrap;
+}
+
+.btn-main:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(255, 140, 0, 0.4);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.signup-container {
+  width: 100%;
+  max-width: 700px;
+  position: relative;
+}
+
+.signup-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: var(--primary-orange);
+}
+
+.form-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.form-header h2 {
+  color: var(--text-dark);
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.login-link {
+  color: var(--primary-orange);
+  font-size: 14px;
+}
+
+.login-link a {
+  color: var(--primary-orange);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.login-link a:hover {
+  text-decoration: underline;
+}
+
+.step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 17px;
+  left: 50%;
+  transform: translateX(100%);
+  width: 45px;
+  height: 4px;
+  background: #f0f0f0;
+  z-index: 1;
+  transition: background 0.3s ease;
+}
+
+.step.active::after {
+  background: var(--primary-orange);
+}
+
+input,
+select {
+  width: 100%;
+  padding: 16px 20px;
+  border: 2px solid #f0f0f0;
+  border-radius: 12px;
+  background: #fafafa;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--primary-orange);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(255, 140, 0, 0.1);
+  outline: none;
+}
+
+.main-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+.input-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.icon-input {
+  position: relative;
+}
+
+.icon-input i {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  color: var(--primary-orange);
+}
+
+.icon-input input {
+  padding-left: 60px;
+}
+
+.photo-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  padding: 20px;
+  border: 2px dashed #f0f0f0;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.photo-upload:hover {
+  border-color: var(--primary-orange);
+  background: var(--light-orange);
+}
+
+.photo-circle {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: var(--light-orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  font-size: 32px;
+  border: 3px dashed rgba(255, 140, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-credit-inline {
+  text-align: right;
+  padding: 15px 0 0;
+  margin-top: 20px;
+  border-top: 1px solid #f0f0f0;
+}
+
+#iqv9kf {
+  backface-visibility: visible;
+}
+
+#iqxyzw {
+  justify-content: center;
+}
+
+#imoafy {
+  align-items: flex-end;
+}
+
+@media (max-width: 768px) {
+  .signup-card {
+    padding: 30px 20px 70px;
+    undefined: undefined;
+    margin: 10px;
+  }
+
+  .main-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .stepper {
+    gap: 8px;
+  }
+
+  .step span {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+
+  .step {
+    font-size: 11px;
+  }
+
+  .btn-main {
+    width: 100%;
+    padding: 16px 30px;
+    margin-bottom: 25px;
+  }
+
+  .footer-credit-inline {
+    text-align: center;
+    padding: 10px 0 0;
+  }
+}
+</style>
+
+  </head>
+
+
+  <body>
+    <div class="signup-container" id="ila4ur">
+      <div id="ixg63j" class="signup-card">
+        <header class="form-header" id="i1zsed">
+          <h2 id="i8xzmx">Join Our Platform</h2>
+          <p id="i7qslk" class="login-link">Already a Member? <a href="#" id="i7ngxw">Sign In</a>
+          </p>
+        </header>
+        <div id="iqxyzw" class="stepper">
+          <div id="imoafy" class="step active">
+            <span id="i6x8gg">1</span>
+            <label id="iij2fn">Basic Details</label>
+          </div>
+          <div id="ipqusj" class="step">
+            <span id="iaqy8j">2</span>
+            <label id="ipuln3">Contact Details</label>
+          </div>
+          <div class="step" id="i0s6m6">
+            <span id="iv7l56">3</span>
+            <label id="iwqgpj">Verification</label>
+          </div>
+        </div>
+        <form method="get" id="signupForm" class="signup-form">
+          <div id="ijf9j9" class="main-layout">
+            <div id="i642sl" class="input-fields">
+              <label for="fullName" id="id273l">Full Name </label>
+              <input type="text" id="fullName" placeholder="Enter your full name" required />
+              <label for="constituency" id="iyx2zl">Constituency </label>
+              <div class="icon-input" id="iqv7yf">
+                <input type="text" placeholder="Search Constituency" list="constituencies" id="constituency" />
+              </div>
+              <datalist id="constituencies-3">
+                <option value="Madurai North" id="ixvcvt-3"></option>
+                <option value="Madurai South" id="ikqag5-3"></option>
+                <option value="Madurai Central" id="iv5tjt-3"></option>
+                <option value="Virudhunagar" id="iw8d6u-3"></option>
+                <option value="Tirunelveli" id="i9uo5f-3"></option>
+              </datalist>
+            </div>
+            <div id="isvvnj-2" class="photo-upload">
+              <input type="file" id="photo-2" accept="image/*" />
+              <div id="photoCircle-2" class="photo-circle"></div>
+              <span id="ih173q-2">Upload Photo</span>
+            </div>
+          </div>
+          <div class="form-row" id="ioc6by">
+            <div id="ifajuq" class="input-group">
+              <label for="party" id="ib2xdi">Select Party You Work For </label>
+              <select type="text" required id="party">
+                <option value="" id="inxuzl">- Select Party -</option>
+                <option value="BJP" id="if1y9o">Bharatiya Janata Party (BJP)</option>
+                <option value="INC" id="ihdl4i">Indian National Congress (INC)</option>
+                <option value="AAP" id="i9y4d7">Aam Aadmi Party (AAP)</option>
+                <option value="DMK" id="iqfcvy">Dravida Munnetra Kazhagam (DMK)</option>
+                <option value="AIADMK" id="ijwabk">All India Anna Dravida Munnetra Kazhagam (AIADMK)</option>
+                <option value="TMC" id="ik0bof">All India Trinamool Congress (TMC)</option>
+                <option value="SP" id="iguzhl">Samajwadi Party (SP)</option>
+                <option value="NCP" id="ix6hgc">Nationalist Congress Party (NCP)</option>
+              </select>
+            </div>
+            <div id="ij77tf" class="input-group">
+              <label for="position" id="ii7aes">Position </label>
+              <select type="text" required id="position">
+                <option value="" id="ihr444">- Select Position -</option>
+                <option value="President" id="img5fk">President</option>
+                <option value="Vice President" id="idb0gr">Vice President</option>
+                <option value="General Secretary" id="ituo7k">General Secretary</option>
+                <option value="Treasurer" id="ii7k5k">Treasurer</option>
+                <option value="Spokesperson" id="ineu21">Spokesperson</option>
+                <option value="District Secretary" id="i0kyuk">District Secretary</option>
+                <option value="Booth Level Agent" id="i0da2g">Booth Level Agent</option>
+              </select>
+            </div>
+          </div>
+          <div id="iqv9kf" class="form-footer">
+            <button type="submit" id="ihs2qg" class="btn-main">Save &amp; Continue →</button>
+            <div id="i6e10o" class="footer-credit-inline">
+              <h4 id="ii9m6i">Designed by Janarthan  </h4>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+    <script id="ixicil">
+      function previewPhoto(event) {
+        const file = event.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = function(e) {
+            const photoCircle = document.getElementById('photoCircle');
+            photoCircle.innerHTML = `<img src="${e.target.result}" alt="Profile Photo" class="photo-preview">`;
+          };
+          reader.readAsDataURL(file);
+        }
+      }
+
+      document.getElementById('signupForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const currentActive = document.querySelector('.step.active');
+        const nextStep = currentActive.nextElementSibling;
+
+        if (nextStep) {
+          currentActive.classList.remove('active');
+          nextStep.classList.add('active');
+          window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+          });
+        } else {
+          alert('✅ Registration Saved Successfully!\n\nStep 1 Complete. Redirecting to dashboard...');
+        }
+      });
+    </script>
+  </body>
+
+</html>
